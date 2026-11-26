@@ -1,0 +1,20 @@
+.entrada.error { border-color: var(--co-peligro); }
+.msg-error { color: var(--co-peligro); font-size: .82rem; margin: 4px 2px 0; }
+.con-boton { display: flex; gap: 8px; align-items: stretch; }
+.btn-lado { width: 52px; flex: none; border-radius: 14px; border: 2px solid var(--co-borde);
+  background: var(--co-superficie-2); color: var(--co-texto); font-size: 1.4rem; }
+.segmento { display: flex; flex: none; border: 2px solid var(--co-borde); border-radius: 14px; overflow: hidden; }
+.segmento button { min-width: 56px; border: none; background: var(--co-superficie); color: var(--co-texto-suave); font: inherit; font-weight: 600; }
+.segmento button.activa { background: var(--co-acento); color: var(--co-sobre-acento); }
+.estado-gps { display: flex; align-items: center; gap: 6px; margin: 8px 2px 0; font-size: .85rem; color: var(--co-texto-suave); }
+.estado-gps.ok { color: var(--co-acento); }
+.estado-gps.err { color: var(--co-peligro); }
+.enlace { margin-left: auto; background: none; border: none; color: var(--co-acento); font: inherit; text-decoration: underline; }
+.etiqueta.sub { margin-top: 14px; display: flex; align-items: center; gap: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-op small { opacity: .7; font-weight: 400; }
+.foto-prev { height: 220px; border-radius: 16px; overflow: hidden; margin-bottom: 10px; border: 1px solid var(--co-borde); }
+.dos-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn-grande.grabando { background: var(--co-peligro); color: #fff; border-color: var(--co-peligro); animation: pulso 1.2s infinite; }
+@keyframes pulso { 50% { opacity: .7; } }
+.guardar { min-height: 64px; font-size: 1.1rem; margin: 8px 0 24px; }

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Zona segura adaptativa: contenido dentro del círculo central (~66 %) -->
+  <g transform="translate(512 440)">
+    <circle r="190" fill="none" stroke="#8fa8ff" stroke-width="10" opacity=".55"/>
+    <!-- Luna creciente -->
+    <path d="M60,-150 A160,160 0 1,0 60,150 A125,125 0 1,1 60,-150 Z" fill="#f3e9c6"/>
+    <!-- Estrella principal de 4 puntas -->
+    <path d="M110,-40 L125,-5 L160,10 L125,25 L110,60 L95,25 L60,10 L95,-5 Z" fill="#8fa8ff"/>
+  </g>
+  <!-- Texto -->
+  <text x="512" y="745" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace"
+        font-size="58" font-weight="700" fill="#e4e8f7" letter-spacing="1">cielo_obs_20240134</text>
+  <rect x="266" y="772" width="492" height="6" rx="3" fill="#8fa8ff" opacity=".7"/>
+</svg>

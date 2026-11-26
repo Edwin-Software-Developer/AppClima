@@ -1,0 +1,23 @@
+section { margin-bottom: 16px; }
+section h2 { margin: 0 0 8px; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+.perfil { text-align: center; }
+.avatar { position: relative; width: 120px; height: 120px; border-radius: 50%; overflow: hidden; margin: 0 auto 12px;
+  border: 3px solid var(--co-acento); background: var(--co-acento-fondo); color: var(--co-acento); font-size: 3rem; padding: 0;
+  display: flex; align-items: center; justify-content: center; }
+.avatar:disabled { opacity: 1; }
+.cam { position: absolute; inset: auto 0 0 0; background: #000a; color: #fff; font-size: 1.1rem; padding: 4px 0; }
+.perfil h1 { margin: 0; font-size: 1.4rem; }
+.mat { margin: 2px 0 12px; color: var(--co-acento); font-weight: 600; }
+blockquote { margin: 0 0 16px; font-style: italic; color: var(--co-texto-suave); line-height: 1.5; }
+.form { text-align: left; }
+.dos-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.entrada.error { border-color: var(--co-peligro); }
+.almacen { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.almacen div { background: var(--co-superficie-2); border-radius: 12px; padding: 10px; }
+.almacen dt { font-size: .75rem; color: var(--co-texto-suave); }
+.almacen dd { margin: 2px 0 0; font-size: 1.2rem; font-weight: 700; }
+.ayuda { color: var(--co-texto-suave); font-size: .8rem; margin: 0; display: flex; gap: 6px; align-items: center; }
+.zona-peligro { border-color: var(--co-peligro); background: var(--co-peligro-fondo); }
+.zona-peligro h2 { color: var(--co-peligro); }
+.zona-peligro .btn-grande { margin-top: 4px; }
+.limpio { color: var(--co-acento); display: flex; gap: 6px; align-items: center; font-weight: 600; margin-top: 12px; }

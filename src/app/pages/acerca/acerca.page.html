@@ -1,0 +1,84 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Acerca de</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="tema.alternar()" [attr.aria-label]="tema.modoDia() ? 'Modo noche' : 'Modo día'">
+        <ion-icon slot="icon-only" [name]="tema.modoDia() ? 'moon' : 'sunny'"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="contenido-pagina">
+    @if (perfil(); as p) {
+      <!-- Perfil del observador -->
+      <section class="tarjeta perfil">
+        <button type="button" class="avatar" (click)="editando() ? elegirFoto() : null" [disabled]="!editando()" aria-label="Foto del observador">
+          @if (editando() ? fotoPath() : p.foto_path) {
+            <app-imagen-local [path]="editando() ? fotoPath() : p.foto_path" alt="Foto del observador" />
+          } @else {
+            <ion-icon name="star"></ion-icon>
+          }
+          @if (editando()) { <span class="cam"><ion-icon name="camera"></ion-icon></span> }
+        </button>
+
+        @if (!editando()) {
+          <h1>{{ p.nombre }} {{ p.apellido }}</h1>
+          <p class="mat">Matrícula {{ p.matricula }}</p>
+          <blockquote>“{{ p.frase }}”</blockquote>
+          <button type="button" class="btn-grande" (click)="editar()"><ion-icon name="create"></ion-icon> Editar perfil</button>
+        } @else {
+          <div class="form">
+            <div class="campo">
+              <label for="nombre">Nombre</label>
+              <input id="nombre" class="entrada" [class.error]="intento() && !nombre().trim()" [ngModel]="nombre()" (ngModelChange)="nombre.set($event)" />
+            </div>
+            <div class="campo">
+              <label for="apellido">Apellido</label>
+              <input id="apellido" class="entrada" [class.error]="intento() && !apellido().trim()" [ngModel]="apellido()" (ngModelChange)="apellido.set($event)" />
+            </div>
+            <div class="campo">
+              <label for="mat">Matrícula</label>
+              <input id="mat" class="entrada" [value]="matricula" readonly aria-readonly="true" />
+            </div>
+            <div class="campo">
+              <label for="frase">Frase motivadora</label>
+              <textarea id="frase" class="entrada" [class.error]="intento() && !frase().trim()" [ngModel]="frase()" (ngModelChange)="frase.set($event)"></textarea>
+            </div>
+            <div class="dos-col">
+              <button type="button" class="btn-grande" (click)="cancelarEdicion()"><ion-icon name="close"></ion-icon> Cancelar</button>
+              <button type="button" class="btn-grande primario" (click)="guardarPerfil()"><ion-icon name="save"></ion-icon> Guardar</button>
+            </div>
+          </div>
+        }
+      </section>
+    }
+
+    <!-- Información de la app -->
+    <section class="tarjeta">
+      <h2><ion-icon name="shield-checkmark"></ion-icon> cielo_obs_20240134</h2>
+      <p>Diario de campo para observadores del cielo en República Dominicana. Funciona <strong>100&nbsp;% sin conexión</strong>:
+        todos los datos, fotos y notas de voz viven solo en este dispositivo.</p>
+      <dl class="almacen">
+        <div><dt>Observaciones</dt><dd>{{ totalObs() }}</dd></div>
+        <div><dt>Fotos</dt><dd>{{ uso().fotos }}</dd></div>
+        <div><dt>Notas de voz</dt><dd>{{ uso().audios }}</dd></div>
+        <div><dt>Espacio usado</dt><dd>{{ formatoBytes(uso().bytes) }}</dd></div>
+      </dl>
+      <p class="ayuda"><ion-icon name="folder-open"></ion-icon> Almacenamiento local: SQLite + carpeta privada de la app.</p>
+    </section>
+
+    <!-- Zona de peligro -->
+    <section class="tarjeta zona-peligro">
+      <h2><ion-icon name="nuclear"></ion-icon> Seguridad y privacidad</h2>
+      <p>Elimina por completo observaciones, fotos y audios de este equipo (útil al terminar la jornada).</p>
+      <button type="button" class="btn-grande peligro" (click)="borrarTodo()" [disabled]="borrando()">
+        <ion-icon name="trash"></ion-icon> Borrar Todo
+      </button>
+      @if (equipoLimpio()) {
+        <p class="limpio"><ion-icon name="checkmark-circle"></ion-icon> Equipo limpio: no quedan datos de observaciones.</p>
+      }
+    </section>
+  </div>
+</ion-content>

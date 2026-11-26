@@ -1,0 +1,84 @@
+/* Tema "Noche astronómica" por defecto; body.tema-dia = modo día. */
+:root, body {
+  --co-fondo: #0a0f24;
+  --co-superficie: #141b3a;
+  --co-superficie-2: #1b2347;
+  --co-borde: #2c3664;
+  --co-texto: #e4e8f7;
+  --co-texto-suave: #98a2c8;
+  --co-acento: #8fa8ff;
+  --co-acento-fondo: #26336b;
+  --co-sobre-acento: #0a0f24;
+  --co-peligro: #ff6b6b;
+  --co-peligro-fondo: #3a1a24;
+
+  --ion-background-color: var(--co-fondo);
+  --ion-text-color: var(--co-texto);
+  --ion-toolbar-background: var(--co-superficie);
+  --ion-toolbar-color: var(--co-texto);
+  --ion-tab-bar-background: var(--co-superficie);
+  --ion-tab-bar-color: var(--co-texto-suave);
+  --ion-tab-bar-color-selected: var(--co-acento);
+  --ion-item-background: var(--co-superficie);
+  --ion-card-background: var(--co-superficie);
+  --ion-border-color: var(--co-borde);
+  --ion-color-primary: var(--co-acento);
+  --ion-color-primary-contrast: var(--co-sobre-acento);
+  --ion-color-danger: var(--co-peligro);
+  color-scheme: dark;
+}
+
+body.tema-dia {
+  --co-fondo: #f2f5fb;
+  --co-superficie: #ffffff;
+  --co-superficie-2: #e8edf8;
+  --co-borde: #c5cee6;
+  --co-texto: #151c3a;
+  --co-texto-suave: #546089;
+  --co-acento: #2f4bd6;
+  --co-acento-fondo: #dbe3ff;
+  --co-sobre-acento: #ffffff;
+  --co-peligro: #c62828;
+  --co-peligro-fondo: #fde8e8;
+  color-scheme: light;
+}
+
+html, body { background: var(--co-fondo); }
+
+/* Campos de formulario consistentes y grandes para uso en campo */
+.campo { margin-bottom: 18px; }
+.campo > label, .etiqueta { display: block; font-weight: 600; margin: 0 0 6px 2px; font-size: .9rem; }
+.campo .ayuda { font-size: .78rem; color: var(--co-texto-suave); margin: 4px 2px 0; }
+.entrada {
+  width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 14px;
+  border-radius: 14px; border: 2px solid var(--co-borde);
+  background: var(--co-superficie); color: var(--co-texto); font: inherit; font-size: 1rem;
+}
+.entrada:focus { outline: none; border-color: var(--co-acento); }
+textarea.entrada { min-height: 110px; resize: vertical; }
+
+.btn-grande {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+  min-height: 56px; padding: 0 16px; border-radius: 16px; border: 2px solid var(--co-borde);
+  background: var(--co-superficie-2); color: var(--co-texto); font: inherit; font-size: 1rem; font-weight: 600;
+}
+.btn-grande.primario { background: var(--co-acento); color: var(--co-sobre-acento); border-color: var(--co-acento); }
+.btn-grande.peligro { background: var(--co-peligro); color: #fff; border-color: var(--co-peligro); }
+.btn-grande:disabled { opacity: .5; }
+.btn-grande ion-icon { font-size: 1.4rem; }
+
+.chip-op {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 16px;
+  border-radius: 23px; border: 2px solid var(--co-borde); background: var(--co-superficie-2);
+  color: var(--co-texto-suave); font: inherit; font-weight: 600;
+}
+.chip-op.activa { border-color: var(--co-acento); background: var(--co-acento-fondo); color: var(--co-texto); }
+
+.tarjeta {
+  background: var(--co-superficie); border: 1px solid var(--co-borde); border-radius: 18px; padding: 14px;
+}
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 12px;
+  background: var(--co-acento-fondo); color: var(--co-texto); font-size: .75rem; font-weight: 600;
+}
+.contenido-pagina { padding: 16px; max-width: 720px; margin: 0 auto; }

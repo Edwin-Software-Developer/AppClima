@@ -1,0 +1,95 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      <span class="logo"><ion-icon name="star"></ion-icon> Cielo Obs</span>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="filtrosAbiertos.set(!filtrosAbiertos())" aria-label="Filtros">
+        <ion-icon slot="icon-only" name="filter-outline"></ion-icon>
+        @if (filtrosActivos() > 0) { <span class="punto">{{ filtrosActivos() }}</span> }
+      </ion-button>
+      <ion-button (click)="tema.alternar()" [attr.aria-label]="tema.modoDia() ? 'Modo noche' : 'Modo día'">
+        <ion-icon slot="icon-only" [name]="tema.modoDia() ? 'moon' : 'sunny'"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($any($event))">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="contenido-pagina">
+    @if (filtrosAbiertos()) {
+      <section class="tarjeta filtros" aria-label="Filtros">
+        <div class="fila">
+          <div class="campo">
+            <label for="f-desde">Desde</label>
+            <input id="f-desde" class="entrada" type="date" [ngModel]="desde()" (ngModelChange)="desde.set($event)" [max]="hasta() || null" />
+          </div>
+          <div class="campo">
+            <label for="f-hasta">Hasta</label>
+            <input id="f-hasta" class="entrada" type="date" [ngModel]="hasta()" (ngModelChange)="hasta.set($event)" [min]="desde() || null" />
+          </div>
+        </div>
+        <div class="campo">
+          <label for="f-cat">Categoría</label>
+          <select id="f-cat" class="entrada" [ngModel]="categoria()" (ngModelChange)="categoria.set($event)">
+            <option value="">Todas</option>
+            @for (c of categorias; track c.valor) { <option [value]="c.valor">{{ c.valor }}</option> }
+          </select>
+        </div>
+        <div class="campo">
+          <label for="f-lugar">Lugar (sector, municipio, provincia)</label>
+          <input id="f-lugar" class="entrada" type="search" placeholder="Ej.: Santo Domingo Este" [ngModel]="lugar()" (ngModelChange)="lugar.set($event)" />
+        </div>
+        <div class="acciones-filtro">
+          <button type="button" class="chip-op" [class.activa]="soloGps()" (click)="soloGps.set(!soloGps())">
+            <ion-icon name="locate"></ion-icon>&nbsp;Solo con GPS
+          </button>
+          <button type="button" class="chip-op" (click)="limpiarFiltros()">
+            <ion-icon name="close-circle"></ion-icon>&nbsp;Limpiar
+          </button>
+        </div>
+      </section>
+    }
+
+    @if (!cargando() && todas().length === 0) {
+      <div class="vacio">
+        <ion-icon name="telescope"></ion-icon>
+        <h2>Aún no hay observaciones</h2>
+        <p>Toca el botón para registrar tu primera observación del cielo.</p>
+        <button type="button" class="btn-grande primario" (click)="nueva()">Nueva observación</button>
+      </div>
+    } @else if (!cargando() && filtradas().length === 0) {
+      <div class="vacio">
+        <ion-icon name="filter-outline"></ion-icon>
+        <h2>Sin resultados</h2>
+        <p>Ningún registro coincide con los filtros.</p>
+        <button type="button" class="btn-grande" (click)="limpiarFiltros()">Limpiar filtros</button>
+      </div>
+    } @else {
+      <p class="contador">{{ filtradas().length }} de {{ todas().length }} observaciones</p>
+      @for (o of filtradas(); track o.id) {
+        <article class="tarjeta obs" (click)="abrir(o)" (keydown.enter)="abrir(o)" tabindex="0" role="button">
+          @if (o.foto_path) {
+            <div class="miniatura"><app-imagen-local [path]="o.foto_path" [alt]="o.titulo" /></div>
+          } @else {
+            <div class="miniatura sin-foto"><ion-icon [name]="iconoCategoria(o.categoria)"></ion-icon></div>
+          }
+          <div class="info">
+            <h3>{{ o.titulo }}</h3>
+            <p class="fecha">{{ o.fecha_hora | date: "EEE d MMM y, h:mm a" : undefined : "es" }}</p>
+            <div class="meta">
+              <span class="badge"><ion-icon [name]="iconoCategoria(o.categoria)"></ion-icon>{{ o.categoria }}</span>
+              <span class="cond"><ion-icon [name]="iconoCondicion(o.condiciones_cielo)"></ion-icon>{{ o.condiciones_cielo }}</span>
+              @if (o.lat !== null) { <ion-icon class="ind" name="locate" title="Con GPS"></ion-icon> }
+              @if (o.audio_path) { <ion-icon class="ind" name="mic" title="Con nota de voz"></ion-icon> }
+            </div>
+          </div>
+        </article>
+      }
+    }
+  </div>
+</ion-content>

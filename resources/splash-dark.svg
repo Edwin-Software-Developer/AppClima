@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2732" height="2732" viewBox="0 0 2732 2732">
+  <rect width="2732" height="2732" fill="#0a0f24"/>
+  <g transform="translate(1366 1250) scale(1.6)">
+    <path d="M60,-150 A160,160 0 1,0 60,150 A125,125 0 1,1 60,-150 Z" fill="#f3e9c6"/>
+    <path d="M110,-40 L125,-5 L160,10 L125,25 L110,60 L95,25 L60,10 L95,-5 Z" fill="#8fa8ff"/>
+  </g>
+  <text x="1366" y="1700" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace"
+        font-size="120" font-weight="700" fill="#e4e8f7">cielo_obs_20240134</text>
+</svg>

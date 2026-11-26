@@ -1,0 +1,140 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Nueva observación</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="descartar()" aria-label="Descartar borrador"><ion-icon slot="icon-only" name="trash"></ion-icon></ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <form class="contenido-pagina" (ngSubmit)="guardar()" novalidate>
+    <!-- Título -->
+    <div class="campo">
+      <label for="titulo">Título *</label>
+      <input id="titulo" name="titulo" class="entrada" [class.error]="errorTitulo()" type="text" maxlength="120"
+        placeholder="Ej.: Halo solar, Nube lenticular, Satélite Starlink"
+        [ngModel]="titulo()" (ngModelChange)="titulo.set($event)" autocomplete="off" />
+      @if (errorTitulo()) { <p class="msg-error">El título es obligatorio.</p> }
+    </div>
+
+    <!-- Fecha y hora -->
+    <div class="campo">
+      <label for="fecha">Fecha y hora</label>
+      <div class="con-boton">
+        <input id="fecha" name="fecha" class="entrada" [class.error]="errorFecha()" type="datetime-local"
+          [ngModel]="fecha()" (ngModelChange)="fecha.set($event)" />
+        <button type="button" class="btn-lado" (click)="ahora()" aria-label="Usar hora actual"><ion-icon name="time"></ion-icon></button>
+      </div>
+    </div>
+
+    <!-- Ubicación -->
+    <div class="campo">
+      <span class="etiqueta">Ubicación</span>
+      <button type="button" class="btn-grande" [class.primario]="estadoGps() === 'ok'" (click)="capturarGps()"
+        [disabled]="estadoGps() === 'buscando'">
+        @if (estadoGps() === 'buscando') { <ion-spinner name="dots"></ion-spinner> Buscando GPS… }
+        @else if (estadoGps() === 'ok') { <ion-icon name="checkmark-circle"></ion-icon> GPS capturado · Actualizar }
+        @else { <ion-icon name="locate"></ion-icon> Capturar GPS actual }
+      </button>
+      @if (estadoGps() !== 'inactivo') {
+        <p class="estado-gps" [class.err]="estadoGps() === 'error'" [class.ok]="estadoGps() === 'ok'">
+          <ion-icon [name]="estadoGps() === 'error' ? 'alert-circle' : 'locate'"></ion-icon> {{ mensajeGps() }}
+          @if (gps()) { <button type="button" class="enlace" (click)="quitarGps()">Quitar</button> }
+        </p>
+      }
+      <input name="ubicacionTexto" class="entrada" style="margin-top:10px" [class.error]="errorUbicacion()" type="text"
+        placeholder="Sector / Municipio / Provincia (ej.: Santo Domingo Este, Santo Domingo)"
+        [ngModel]="ubicacionTexto()" (ngModelChange)="ubicacionTexto.set($event)" autocomplete="off" aria-label="Ubicación en texto" />
+      @if (errorUbicacion()) { <p class="msg-error">Captura el GPS o escribe el sector, municipio y provincia.</p> }
+      @else { <p class="ayuda">Obligatorio si no capturas GPS; complementario si lo capturas.</p> }
+    </div>
+
+    <!-- Duración -->
+    <div class="campo">
+      <label for="duracion">Duración estimada (opcional)</label>
+      <div class="con-boton">
+        <input id="duracion" name="duracion" class="entrada" type="number" inputmode="decimal" min="0" step="any"
+          placeholder="0" [ngModel]="duracion()" (ngModelChange)="duracion.set($event === '' || $event === null ? null : +$event)" />
+        <div class="segmento">
+          <button type="button" [class.activa]="unidad() === 'seg'" (click)="unidad.set('seg')">seg</button>
+          <button type="button" [class.activa]="unidad() === 'min'" (click)="unidad.set('min')">min</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Categoría -->
+    <div class="campo">
+      <label for="categoria">Categoría</label>
+      <select id="categoria" name="categoria" class="entrada" [ngModel]="categoria()" (ngModelChange)="categoria.set($event)">
+        @for (c of categorias; track c.valor) { <option [value]="c.valor">{{ c.valor }}</option> }
+      </select>
+    </div>
+
+    <!-- Condiciones del cielo -->
+    <div class="campo">
+      <span class="etiqueta">Condiciones del cielo</span>
+      <app-selector-visual [opciones]="condiciones" [(valor)]="cielo" />
+    </div>
+
+    <!-- Descripción + guías -->
+    <div class="campo">
+      <label for="descripcion">Descripción detallada *</label>
+      <textarea id="descripcion" name="descripcion" class="entrada" [class.error]="errorDescripcion()"
+        placeholder="¿Qué observaste? Color, forma, movimiento, brillo…"
+        [ngModel]="descripcion()" (ngModelChange)="descripcion.set($event)"></textarea>
+      @if (errorDescripcion()) { <p class="msg-error">Describe lo que observaste.</p> }
+
+      <span class="etiqueta sub"><ion-icon name="compass-outline"></ion-icon> Dirección cardinal</span>
+      <div class="chips">
+        @for (d of direcciones; track d) {
+          <button type="button" class="chip-op" [class.activa]="direccion() === d"
+            (click)="direccion.set(direccion() === d ? '' : d)">{{ d }}</button>
+        }
+      </div>
+      <span class="etiqueta sub">Altura aproximada en el cielo</span>
+      <div class="chips">
+        @for (a of alturas; track a.valor) {
+          <button type="button" class="chip-op" [class.activa]="altura() === a.valor"
+            (click)="altura.set(altura() === a.valor ? '' : a.valor)">{{ a.valor }} <small>&nbsp;{{ a.grados }}</small></button>
+        }
+      </div>
+      <p class="ayuda">Tip: tu puño con el brazo extendido ≈ 10° de cielo.</p>
+    </div>
+
+    <!-- Foto -->
+    <div class="campo">
+      <span class="etiqueta">Foto (opcional)</span>
+      @if (fotoPath()) {
+        <div class="foto-prev"><app-imagen-local [path]="fotoPath()" alt="Foto de la observación" /></div>
+        <div class="dos-col">
+          <button type="button" class="btn-grande" (click)="elegirFoto()"><ion-icon name="refresh"></ion-icon> Cambiar</button>
+          <button type="button" class="btn-grande peligro" (click)="quitarFoto()"><ion-icon name="trash"></ion-icon> Quitar</button>
+        </div>
+      } @else {
+        <button type="button" class="btn-grande" (click)="elegirFoto()"><ion-icon name="camera"></ion-icon> Cámara o galería</button>
+      }
+    </div>
+
+    <!-- Nota de voz -->
+    <div class="campo">
+      <span class="etiqueta">Nota de voz (opcional)</span>
+      @if (audioPath() && !grabando()) {
+        <app-audio-player [path]="audioPath()" [duracionHint]="audioDuracion()" />
+        <button type="button" class="btn-grande peligro" style="margin-top:10px" (click)="quitarAudio()">
+          <ion-icon name="trash"></ion-icon> Eliminar audio
+        </button>
+      } @else {
+        <button type="button" class="btn-grande" [class.grabando]="grabando()" (click)="alternarGrabacion()">
+          @if (grabando()) { <ion-icon name="stop"></ion-icon> Detener · {{ formatoTiempo(segGrabados()) }} }
+          @else { <ion-icon name="mic"></ion-icon> Grabar nota de voz }
+        </button>
+      }
+    </div>
+
+    <button type="submit" class="btn-grande primario guardar" [disabled]="guardando()">
+      @if (guardando()) { <ion-spinner name="dots"></ion-spinner> } @else { <ion-icon name="save"></ion-icon> }
+      Guardar observación
+    </button>
+  </form>
+</ion-content>

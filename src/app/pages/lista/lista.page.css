@@ -1,0 +1,23 @@
+.logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; letter-spacing: .02em; }
+.logo ion-icon { color: var(--co-acento); }
+.punto { position: absolute; top: 4px; right: 2px; background: var(--co-acento); color: var(--co-sobre-acento);
+  border-radius: 9px; font-size: .65rem; min-width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; }
+.filtros { margin-bottom: 16px; }
+.fila { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.acciones-filtro { display: flex; gap: 8px; flex-wrap: wrap; }
+.contador { color: var(--co-texto-suave); font-size: .85rem; margin: 0 0 10px 4px; }
+.obs { display: flex; gap: 12px; margin-bottom: 12px; padding: 10px; cursor: pointer; }
+.obs:active { background: var(--co-superficie-2); }
+.miniatura { width: 84px; height: 84px; border-radius: 12px; overflow: hidden; flex: none; }
+.miniatura.sin-foto { display: flex; align-items: center; justify-content: center; font-size: 2.2rem;
+  background: var(--co-acento-fondo); color: var(--co-acento); }
+.info { min-width: 0; flex: 1; }
+.info h3 { margin: 0 0 2px; font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fecha { margin: 0 0 8px; font-size: .8rem; color: var(--co-texto-suave); text-transform: capitalize; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cond { display: inline-flex; align-items: center; gap: 4px; font-size: .78rem; color: var(--co-texto-suave); }
+.ind { color: var(--co-acento); font-size: 1.1rem; }
+.vacio { text-align: center; padding: 48px 16px; color: var(--co-texto-suave); }
+.vacio > ion-icon { font-size: 4rem; color: var(--co-acento); }
+.vacio h2 { color: var(--co-texto); margin: 8px 0; }
+.vacio .btn-grande { margin-top: 16px; }

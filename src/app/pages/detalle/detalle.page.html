@@ -1,0 +1,77 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/lista" text="Atrás"></ion-back-button></ion-buttons>
+    <ion-title>Detalle</ion-title>
+    <ion-buttons slot="end">
+      @if (obs()) {
+        <ion-button (click)="compartir()" aria-label="Compartir"><ion-icon slot="icon-only" name="share-social-outline"></ion-icon></ion-button>
+        <ion-button color="danger" (click)="eliminar()" aria-label="Eliminar"><ion-icon slot="icon-only" name="trash"></ion-icon></ion-button>
+      }
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (noEncontrada()) {
+    <div class="contenido-pagina"><p>La observación no existe o fue eliminada.</p></div>
+  }
+  @if (obs(); as o) {
+    <div class="contenido-pagina">
+      <h1 class="titulo">{{ o.titulo }}</h1>
+      <div class="chips">
+        <span class="badge"><ion-icon [name]="iconoCategoria(o.categoria)"></ion-icon>{{ o.categoria }}</span>
+        <span class="badge"><ion-icon [name]="iconoCondicion(o.condiciones_cielo)"></ion-icon>{{ o.condiciones_cielo }}</span>
+      </div>
+
+      @if (o.foto_path) {
+        <button type="button" class="foto" (click)="ampliada.set(true)" aria-label="Ampliar foto">
+          <app-imagen-local [path]="o.foto_path" [alt]="o.titulo" />
+          <span class="ampliar"><ion-icon name="expand"></ion-icon></span>
+        </button>
+      }
+
+      <section class="tarjeta datos">
+        <div class="dato"><ion-icon name="calendar-outline"></ion-icon>
+          <div><small>Fecha y hora</small>
+            <span class="cap">{{ o.fecha_hora | date: "EEEE d 'de' MMMM y, h:mm a" : undefined : "es" }}</span></div></div>
+        @if (duracionTxt(); as d) {
+          <div class="dato"><ion-icon name="time-outline"></ion-icon><div><small>Duración estimada</small><span>{{ d }}</span></div></div>
+        }
+        @if (o.ubicacion_texto) {
+          <div class="dato"><ion-icon name="map-outline"></ion-icon><div><small>Lugar</small><span>{{ o.ubicacion_texto }}</span></div></div>
+        }
+        @if (o.lat !== null && o.lng !== null) {
+          <div class="dato"><ion-icon name="locate"></ion-icon><div><small>Coordenadas</small><span>{{ o.lat.toFixed(6) }}, {{ o.lng.toFixed(6) }}</span></div></div>
+        }
+      </section>
+
+      <section class="tarjeta">
+        <h2>Descripción</h2>
+        <p class="descripcion">{{ o.descripcion }}</p>
+      </section>
+
+      @if (o.audio_path) {
+        <section>
+          <h2>Nota de voz</h2>
+          <app-audio-player [path]="o.audio_path" />
+        </section>
+      }
+
+      @if (o.lat !== null && o.lng !== null) {
+        <section>
+          <h2>Ubicación</h2>
+          <app-mapa-ubicacion [lat]="o.lat" [lng]="o.lng" [texto]="o.ubicacion_texto" />
+        </section>
+      }
+
+      <p class="creado">Registrado: {{ o.creado_en | date: 'dd/MM/y HH:mm' }}</p>
+    </div>
+  }
+
+  @if (ampliada()) {
+    <div class="visor" (click)="ampliada.set(false)" role="dialog" aria-label="Foto ampliada">
+      <button type="button" class="cerrar" aria-label="Cerrar"><ion-icon name="close"></ion-icon></button>
+      @if (urlAmpliada()) { <img [src]="urlAmpliada()" alt="Foto ampliada" /> }
+    </div>
+  }
+</ion-content>

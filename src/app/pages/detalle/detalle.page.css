@@ -1,0 +1,19 @@
+.titulo { margin: 4px 0 10px; font-size: 1.6rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+section { margin-bottom: 16px; }
+section h2 { font-size: 1rem; margin: 0 0 8px; color: var(--co-texto-suave); text-transform: uppercase; letter-spacing: .05em; }
+.foto { position: relative; display: block; width: 100%; height: 240px; padding: 0; border: 1px solid var(--co-borde);
+  border-radius: 18px; overflow: hidden; margin-bottom: 16px; background: none; }
+.ampliar { position: absolute; right: 10px; bottom: 10px; background: #000a; color: #fff; border-radius: 50%;
+  width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+.datos { display: flex; flex-direction: column; gap: 14px; margin-bottom: 16px; }
+.dato { display: flex; gap: 12px; align-items: flex-start; }
+.dato > ion-icon { font-size: 1.4rem; color: var(--co-acento); margin-top: 2px; }
+.dato small { display: block; color: var(--co-texto-suave); font-size: .75rem; }
+.cap::first-letter { text-transform: uppercase; }
+.descripcion { white-space: pre-wrap; margin: 0; line-height: 1.5; }
+.creado { color: var(--co-texto-suave); font-size: .75rem; text-align: center; margin: 24px 0; }
+.visor { position: fixed; inset: 0; z-index: 10000; background: #000e; display: flex; align-items: center; justify-content: center; }
+.visor img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.cerrar { position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; border-radius: 50%; border: none;
+  background: #fff3; color: #fff; font-size: 1.6rem; display: flex; align-items: center; justify-content: center; }
